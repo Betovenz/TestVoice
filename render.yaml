@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: bmkode-voice-test
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      # --- ต้องกรอกเองใน Render Dashboard (sync: false = ไม่เก็บใน git) ---
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+
+      # --- ความปลอดภัยของหน้าสาธารณะ ---
+      - key: TEST_ACCESS_CODE
+        value: bkodetest
+      # ปิดไม่ให้ผู้ใช้ส่ง prompt ของตัวเองขึ้นมา รับเฉพาะบทบาทที่กำหนดไว้
+      - key: ALLOW_CUSTOM_PROMPT
+        value: "false"
+      # Render มี proxy คั่น ต้องอ่าน X-Forwarded-For ไม่งั้นทุกคนจะนับเป็น IP เดียวกัน
+      - key: TRUST_PROXY
+        value: "true"
+
+      # --- เพดานกันค่าใช้จ่ายบานปลาย ---
+      # ประกาศบนหน้าเว็บว่ารับทดสอบครั้งละ 5 นาที ต้องตรงกับค่านี้
+      - key: MAX_SESSION_SECONDS
+        value: "300"
+      - key: MAX_SESSIONS_PER_IP_PER_DAY
+        value: "10"
+      - key: MAX_CONCURRENT_SESSIONS
+        value: "3"
+
+      - key: PUBLIC_PERSONA
+        value: companion
+      # เปิดเว็บแล้วเข้าหน้าทดสอบแบบที่ 5 ทันที
+      - key: PUBLIC_LANDING
+        value: /test
+      - key: MONGODB_DB
+        value: bmkode_voice

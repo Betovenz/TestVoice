@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Sandbox — ทดสอบบอทสำรวจ</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Voice Sandbox</h1>
+    <p class="sub">
+      กำหนดบทบาทให้ AI แล้วคุยด้วยเสียงเหมือนโทรศัพท์ —
+      โมเดล <code id="modelName">…</code> · ตัดสายอัตโนมัติที่ <span id="maxSecs">…</span> วินาที
+    </p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="row">
+        <label for="persona">บทบาท</label>
+        <select id="persona"></select>
+      </div>
+
+      <textarea id="prompt" rows="16" spellcheck="false"></textarea>
+
+      <div class="row wrap">
+        <label for="voice">เสียง</label>
+        <select id="voice"></select>
+
+        <label class="check" title="บีบเสียงให้เหลือคุณภาพสาย G.711 (8 kHz, 300–3400 Hz, μ-law)">
+          <input type="checkbox" id="phoneMode" checked />
+          โหมดโทรศัพท์
+        </label>
+      </div>
+
+      <div class="row">
+        <label for="sessionMode">อายุสาย</label>
+        <select id="sessionMode"></select>
+      </div>
+
+      <div class="row" id="accessRow" hidden>
+        <label for="accessCode">รหัสผ่าน</label>
+        <input type="password" id="accessCode" autocomplete="off" />
+      </div>
+
+      <div class="row actions">
+        <button id="startBtn" class="primary">● เริ่มคุย</button>
+        <button id="stopBtn" disabled>■ วางสาย</button>
+        <span class="timer" id="timer">00:00</span>
+      </div>
+
+      <p class="hint">
+        ⚠️ ใส่หูฟังตอนทดสอบ ไม่งั้นเสียงบอทจากลำโพงจะย้อนเข้าไมค์แล้วบอทจะพูดแทรกตัวเอง
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="row between">
+        <strong>บทสนทนา</strong>
+        <span class="speaking" id="speaking" hidden>🔊 บอทกำลังพูด</span>
+      </div>
+
+      <div id="transcript" class="transcript"></div>
+
+      <div class="keypad">
+        <button class="key" data-digit="1">1</button>
+        <button class="key" data-digit="2">2</button>
+        <button class="key" data-digit="3">3</button>
+        <button class="key" data-digit="4">4</button>
+        <button class="key" data-digit="5">5</button>
+        <button class="key" data-digit="6">6</button>
+        <button class="key" data-digit="7">7</button>
+        <button class="key" data-digit="8">8</button>
+        <button class="key" data-digit="9">9</button>
+        <button class="key" data-digit="*">*</button>
+        <button class="key" data-digit="0">0</button>
+        <button class="key" data-digit="#">#</button>
+      </div>
+
+      <div id="summary" class="summary" hidden></div>
+    </section>
+  </main>
+
+  <div id="status" class="status">กำลังโหลด…</div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

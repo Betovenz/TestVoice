@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#070b16;-webkit-tap-highlight-color:transparent}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  a{color:#38bdf8;text-decoration:none}a:hover{color:#7dd3fc}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  @keyframes bmkPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5),0 10px 30px rgba(34,197,94,.4)}70%{box-shadow:0 0 0 26px rgba(34,197,94,0),0 10px 30px rgba(34,197,94,.4)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0),0 10px 30px rgba(34,197,94,.4)}}
+  @keyframes bmkSpin{to{transform:rotate(360deg)}}
+  @keyframes bmkBlink{0%,100%{opacity:1}50%{opacity:.2}}
+  @keyframes bmkRise{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes bmkBar{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+  @keyframes bmkDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+  @keyframes bmkOrbit{to{transform:rotate(-360deg)}}
+  @keyframes bmkShimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+</style>
+</helmet>
+
+<div style="min-height:100dvh;display:flex;align-items:center;justify-content:center;background:radial-gradient(80% 60% at 50% 0%,#132038 0%,#070b16 70%);font-family:-apple-system,'Noto Sans Thai','Segoe UI',sans-serif;padding:24px 14px">
+<div style="width:375px;max-width:100%;height:812px;position:relative;overflow:hidden;border-radius:30px;border:5px solid #1b2438;background:#0a1020;box-shadow:0 30px 80px rgba(0,0,0,.6)">
+
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#0f1a2e 0%,#0a1020 45%,#080d1a 100%);color:#e7edf7">
+
+    <div style="flex:none;padding:16px 18px 12px;display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(10,16,32,.75);backdrop-filter:blur(12px)">
+      <div style="position:relative;width:42px;height:42px;flex:none">
+        <div style="position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,#38bdf8,#6366f1,#2dd4bf,#38bdf8);opacity:{{ haloOpacity }};animation:bmkSpin 6s linear infinite;filter:blur(3px)"></div>
+        <div style="position:absolute;inset:0;border-radius:50%;background:linear-gradient(150deg,#0ea5e9,#6366f1);display:flex;align-items:center;justify-content:center;font-size:19px">🎧</div>
+      </div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+        <div style="font-size:15.5px;font-weight:700;letter-spacing:.2px">BMKODE <span style="color:#38bdf8">Test</span></div>
+        <div style="font-size:11.5px;color:#7c8ba1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ headerSub }}</div>
+      </div>
+      <div style="flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px">
+        <div style="font-size:15px;font-weight:300;letter-spacing:1.5px;font-variant-numeric:tabular-nums;color:#e7edf7">{{ clock }}</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:9.5px;letter-spacing:.6px;text-transform:uppercase;color:{{ dotColor }}">
+          <span style="width:6px;height:6px;border-radius:50%;background:{{ dotColor }};animation:{{ dotAnim }}"></span>{{ pill }}
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:none;height:34px;padding:0 18px;display:flex;align-items:center;gap:6px;overflow:hidden">
+      <sc-if value="{{ showLevels }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:3px;height:20px">
+          <sc-for list="{{ bars }}" as="b" hint-placeholder-count="0">
+            <span style="width:3px;height:18px;border-radius:2px;background:{{ b.color }};transform-origin:center;animation:bmkBar {{ b.dur }} ease-in-out infinite;animation-delay:{{ b.delay }}"></span>
+          </sc-for>
+        </div>
+        <span style="font-size:10.5px;color:#64748b;margin-left:4px">{{ levelLabel }}</span>
+      </sc-if>
+    </div>
+
+    <div ref="{{ scrollRef }}" style="flex:1;min-height:0;overflow-y:auto;padding:6px 16px 14px;display:flex;flex-direction:column;gap:10px">
+      <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ true }}">
+        <div style="margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:20px 8px">
+          <div style="position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center">
+            <div style="position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(56,189,248,.25);animation:bmkOrbit 24s linear infinite"></div>
+            <div style="position:absolute;inset:18px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.22),transparent 58%),conic-gradient(from 160deg,#7c3aed,#2dd4bf,#38bdf8,#7c3aed);filter:blur(.5px);box-shadow:0 0 60px 12px rgba(56,189,248,.22);animation:bmkSpin 9s linear infinite"></div>
+          </div>
+          <div style="font-size:16px;font-weight:600">ยังไม่ได้เริ่มสนทนา</div>
+          <div style="font-size:12.5px;line-height:1.6;color:#7c8ba1;max-width:250px">กดปุ่มเขียวเพื่อโทรออก แล้วพูดคุยกับ <span style="color:#38bdf8">เพื่อนช่วยคุย</span> ได้ทุกเรื่อง — พูดแทรกได้ตลอด AI จะไม่วางสายเอง</div>
+        </div>
+      </sc-if>
+
+      <sc-for list="{{ messages }}" as="m" hint-placeholder-count="0">
+        <div style="display:flex;justify-content:{{ m.justify }};animation:bmkRise .28s ease-out both">
+          <div style="max-width:{{ m.maxWidth }};padding:{{ m.pad }};border-radius:{{ m.radius }};background:{{ m.bg }};color:{{ m.fg }};font-size:{{ m.size }};line-height:1.5;font-style:{{ m.italic }};opacity:{{ m.opacity }};border:1px solid {{ m.border }};box-shadow:{{ m.shadow }};text-align:{{ m.align }};text-wrap:pretty">
+            <span>{{ m.text }}</span><span style="opacity:{{ m.caretOpacity }};color:#38bdf8">▍</span>
+          </div>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{ showTyping }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:flex-start">
+          <div style="display:flex;gap:4px;padding:12px 14px;border-radius:16px 16px 16px 5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)">
+            <span style="width:6px;height:6px;border-radius:50%;background:#38bdf8;animation:bmkDot 1.1s infinite"></span>
+            <span style="width:6px;height:6px;border-radius:50%;background:#38bdf8;animation:bmkDot 1.1s .18s infinite"></span>
+            <span style="width:6px;height:6px;border-radius:50%;background:#38bdf8;animation:bmkDot 1.1s .36s infinite"></span>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="flex:none;padding:12px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.07);background:rgba(8,13,26,.92);backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div style="font-size:13.5px;min-height:20px;color:{{ statusColor }};text-align:center;line-height:1.4;text-wrap:pretty">{{ statusText }}</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:34px;width:100%">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:7px">
+          <button onClick="{{ startCall }}" aria-label="โทรออก" style="position:relative;width:86px;height:86px;border-radius:50%;background:linear-gradient(160deg,#4ade80,#15803d);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;transition:transform .12s ease,opacity .25s;opacity:{{ callOpacity }};pointer-events:{{ callEvents }};animation:{{ callAnim }}" style-active="transform:scale(.92)">
+            <span style="position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(255,255,255,.28)"></span>📞
+          </button>
+          <span style="font-size:12px;font-weight:600;color:{{ callLabelColor }}">โทรออก</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:7px">
+          <button onClick="{{ endCall }}" aria-label="วางสาย" style="width:66px;height:66px;border-radius:50%;background:linear-gradient(160deg,#f87171,#b91c1c);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(239,68,68,.3);transition:transform .12s ease,opacity .25s;opacity:{{ hangOpacity }};pointer-events:{{ hangEvents }}" style-active="transform:scale(.92)">✕</button>
+          <span style="font-size:12px;color:#64748b">วางสาย</span>
+        </div>
+      </div>
+      <button onClick="{{ resetAll }}" style="font-size:11px;color:#4a5a72;letter-spacing:.2px">↺ เริ่มการทดสอบใหม่</button>
+    </div>
+  </div>
+
+  <sc-if value="{{ locked }}" hint-placeholder-val="{{ true }}">
+  <div style="position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(90% 70% at 50% 0%,#16233c 0%,#070b16 65%)">
+    <div style="width:100%;max-width:340px;border-radius:20px;padding:30px 22px;background:#101a2e;border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;gap:14px">
+      <div style="font-size:34px;line-height:1">🔒</div>
+      <div style="font-size:21px;font-weight:700;color:#e7edf7">BMKODE <span style="color:#38bdf8">Test</span></div>
+      <div style="font-size:12.5px;color:#7c8ba1;text-align:center">ระบบตอบกลับ AI ช่วยตอบกลับอัตโนมัติ</div>
+      <input type="password" value="{{ pass }}" onChange="{{ onPass }}" onKeyDown="{{ onPassKey }}" placeholder="• • • • • • • • •" style="width:100%;padding:14px 16px;border-radius:12px;font-size:16px;text-align:center;letter-spacing:2px;background:#0a1120;color:#e7edf7;border:1px solid rgba(255,255,255,.12);outline:none;font-family:inherit">
+      <button onClick="{{ unlock }}" style="width:100%;padding:14px;border-radius:12px;font-size:16px;font-weight:700;color:#04140b;background:linear-gradient(100deg,#4ade80,#22d3ee,#4ade80);background-size:200% 100%;animation:bmkShimmer 4s linear infinite;transition:transform .12s" style-active="transform:scale(.97)">เข้าสู่ระบบ</button>
+      <div style="font-size:13px;height:20px;color:#fca5a5">{{ gateError }}</div>
+      <div style="font-size:11px;color:#3f4d63">รหัสทดสอบ: bmkode2026</div>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900}}">
+const SCRIPT = [
+  {who:'ai', text:'สวัสดีครับ ผมเพื่อนช่วยคุย วันนี้เป็นยังไงบ้างครับ'},
+  {who:'me', text:'พอดีวันนี้งานเยอะมาก เหนื่อยเลย'},
+  {who:'ai', text:'ฟังดูหนักเลยครับ งานที่เยอะนี่เป็นงานแบบไหนครับ ถ้าอยากระบายก็เล่าได้เต็มที่เลย'},
+  {who:'me', text:'ส่วนใหญ่เป็นงานเอกสารกับประชุมทั้งวัน'},
+  {who:'sys', text:'เชื่อมต่อใหม่อัตโนมัติ'},
+  {who:'ai', text:'ประชุมทั้งวันแล้วยังต้องตามเอกสารอีก แบบนี้เหนื่อยสองเท่าเลยครับ คืนนี้มีเวลาพักให้ตัวเองบ้างไหมครับ'},
+  {who:'me', text:'ยังไม่รู้เลย อาจจะนอนเร็วหน่อย'},
+  {who:'ai', text:'นอนเร็วเป็นความคิดที่ดีมากครับ ถ้าอยากคุยต่อผมอยู่ตรงนี้ ไม่วางสายก่อนแน่นอนครับ'}
+];
+const PASS = 'bmkode2026';
+
+class Component extends DCLogic {
+  state = {
+    locked: true, pass: '', gateError: '',
+    phase: 'idle', seconds: 0, msgs: [], partial: null, cursor: 0, speaking: false, error: ''
+  };
+  scrollRef = React.createRef();
+
+  componentDidUpdate() {
+    const el = this.scrollRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }
+  componentWillUnmount() { this.stopAll(); }
+
+  stopAll() {
+    clearInterval(this.tick); clearTimeout(this.t1); clearTimeout(this.t2);
+    clearInterval(this.typer); clearTimeout(this.t3);
+  }
+
+  unlock = () => {
+    if (this.state.pass.trim() === PASS) this.setState({locked: false, gateError: ''});
+    else this.setState({gateError: 'รหัสไม่ถูกต้อง ลองอีกครั้งนะครับ'});
+  };
+
+  startCall = () => {
+    if (!['idle','ended','error'].includes(this.state.phase)) return;
+    this.stopAll();
+    this.setState({phase:'requesting-mic', seconds:0, msgs:[], partial:null, cursor:0, error:'', speaking:false});
+    this.t1 = setTimeout(() => {
+      this.setState({phase:'connecting'});
+      this.t2 = setTimeout(() => {
+        this.setState({phase:'live'});
+        this.tick = setInterval(() => this.setState(s => {
+          if (s.seconds + 1 >= 180) { this.stopAll(); return {seconds:180, phase:'error', error:'ครบเวลา 180 วินาทีแล้ว ตัดสายอัตโนมัติ', speaking:false}; }
+          return {seconds: s.seconds + 1};
+        }), 1000);
+        this.next();
+      }, 1100);
+    }, 800);
+  };
+
+  next = () => {
+    const i = this.state.cursor;
+    if (i >= SCRIPT.length) { this.setState({speaking:false}); return; }
+    const line = SCRIPT[i];
+    if (line.who === 'sys') {
+      this.setState(s => ({msgs:[...s.msgs, line], cursor: s.cursor + 1}));
+      this.t3 = setTimeout(this.next, 700);
+      return;
+    }
+    if (line.who === 'me') {
+      this.setState({speaking:false, partial:{who:'me', text:line.text.slice(0, 8) + '…'}});
+      this.t3 = setTimeout(() => {
+        this.setState(s => ({msgs:[...s.msgs, line], partial:null, cursor: s.cursor + 1}));
+        this.t3 = setTimeout(this.next, 600);
+      }, 1100);
+      return;
+    }
+    this.setState({speaking:true, partial:{who:'ai', text:''}});
+    let n = 0;
+    const words = line.text.split(' ');
+    this.typer = setInterval(() => {
+      n++;
+      this.setState({partial:{who:'ai', text: words.slice(0, n).join(' '), typing:true}});
+      if (n >= words.length) {
+        clearInterval(this.typer);
+        this.t3 = setTimeout(() => {
+          this.setState(s => ({msgs:[...s.msgs, line], partial:null, cursor: s.cursor + 1, speaking:false}));
+          this.t3 = setTimeout(this.next, 850);
+        }, 500);
+      }
+    }, 190);
+  };
+
+  endCall = () => {
+    if (!['live','speaking'].includes(this.phaseNow())) return;
+    this.stopAll();
+    this.setState({phase:'ended', speaking:false, partial:null});
+  };
+
+  resetAll = () => {
+    this.stopAll();
+    this.setState({phase:'idle', seconds:0, msgs:[], partial:null, cursor:0, speaking:false, error:''});
+  };
+
+  phaseNow() { return this.state.speaking && this.state.phase === 'live' ? 'live' : this.state.phase; }
+
+  bubble(m, key) {
+    const ai = m.who === 'ai', sys = m.who === 'sys', partial = !!m.partial;
+    if (sys) return {
+      key, text:m.text, justify:'center', maxWidth:'86%', pad:'6px 13px', radius:'11px',
+      bg:'rgba(250,204,21,.12)', fg:'#fde68a', border:'rgba(250,204,21,.22)', shadow:'none',
+      size:'11.5px', italic:'normal', opacity:1, align:'center', caretOpacity:0
+    };
+    return {
+      key, text:m.text,
+      justify: ai ? 'flex-start' : 'flex-end',
+      maxWidth:'82%', pad:'10px 14px',
+      radius: ai ? '16px 16px 16px 5px' : '16px 16px 5px 16px',
+      bg: ai ? 'rgba(255,255,255,.07)' : 'linear-gradient(160deg,#0ea5e9,#4f46e5)',
+      fg: ai ? '#dbe6f5' : '#f8fbff',
+      border: ai ? 'rgba(255,255,255,.09)' : 'rgba(255,255,255,.14)',
+      shadow: ai ? 'none' : '0 8px 22px rgba(79,70,229,.28)',
+      size:'15px',
+      italic: partial && !m.typing ? 'italic' : 'normal',
+      opacity: partial && !m.typing ? .55 : 1,
+      align:'left',
+      caretOpacity: partial && m.typing ? 1 : 0
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const p = s.phase, sp = s.speaking && p === 'live';
+    const canCall = ['idle','ended','error'].includes(p);
+    const canHang = p === 'live';
+    const mm = String(Math.floor(s.seconds / 60)).padStart(2,'0');
+    const ss = String(s.seconds % 60).padStart(2,'0');
+
+    const statusMap = {
+      'idle':'กดปุ่มเขียวเพื่อเริ่มสนทนา',
+      'requesting-mic':'กำลังขอสิทธิ์ใช้ไมโครโฟน',
+      'connecting':'กำลังต่อสาย',
+      'live':'กำลังสนทนา',
+      'ended':'วางสายแล้ว'
+    };
+    const statusText = p === 'error' ? s.error : statusMap[p];
+    const statusColor = p === 'error' ? '#fca5a5' : p === 'live' ? '#6ee7b7' : '#94a3b8';
+
+    const list = s.partial ? [...s.msgs, {...s.partial, partial:true}] : s.msgs;
+    const messages = list.map((m, i) => this.bubble(m, i));
+
+    const userTalking = !!(s.partial && s.partial.who === 'me');
+    const barColor = sp ? '#38bdf8' : '#4ade80';
+    const bars = (sp || userTalking)
+      ? [0,1,2,3,4,5,6,7,8,9,10,11].map(i => ({
+          color: barColor,
+          dur: (0.5 + ((i * 7) % 5) * 0.11).toFixed(2) + 's',
+          delay: (((i * 13) % 9) * 0.06).toFixed(2) + 's'
+        }))
+      : [];
+
+    return {
+      locked: s.locked, pass: s.pass, gateError: s.gateError,
+      onPass: e => this.setState({pass: e.target.value, gateError: ''}),
+      onPassKey: e => { if (e.key === 'Enter') this.unlock(); },
+      unlock: this.unlock,
+      clock: mm + ':' + ss,
+      statusText, statusColor,
+      messages, isEmpty: messages.length === 0,
+      showTyping: p === 'connecting' || p === 'requesting-mic',
+      scrollRef: this.scrollRef,
+      headerSub: sp ? 'กำลังพูด…' : userTalking ? 'กำลังฟังคุณอยู่…' : 'ระบบตอบกลับ AI ช่วยตอบกลับอัตโนมัติ',
+      pill: p === 'live' ? (sp ? 'AI พูด' : 'สนทนา') : p === 'ended' ? 'จบสาย' : p === 'error' ? 'ขัดข้อง' : p === 'idle' ? 'พร้อม' : 'ต่อสาย',
+      dotColor: p === 'live' ? '#4ade80' : p === 'error' ? '#fca5a5' : '#64748b',
+      dotAnim: p === 'live' ? 'bmkBlink 1.3s infinite' : 'none',
+      haloOpacity: sp ? 1 : p === 'live' ? .45 : 0,
+      showLevels: bars.length > 0,
+      bars,
+      levelLabel: sp ? 'AI กำลังพูด' : 'คุณกำลังพูด',
+      callOpacity: canCall ? 1 : .25,
+      callEvents: canCall ? 'auto' : 'none',
+      callAnim: canCall ? 'bmkPulse 2s ease-out infinite' : 'none',
+      callLabelColor: canCall ? '#86efac' : '#64748b',
+      hangOpacity: canHang ? 1 : .25,
+      hangEvents: canHang ? 'auto' : 'none',
+      startCall: this.startCall, endCall: this.endCall, resetAll: this.resetAll
+    };
+  }
+}
+</script>
+</body>
+</html>
