@@ -12,10 +12,11 @@ services:
         sync: false
       - key: MONGODB_URI
         sync: false
+      # รหัสผ่านหน้าทดสอบ กรอกใน Dashboard จะได้ไม่ต้องเก็บไว้ใน git
+      - key: TEST_ACCESS_CODE
+        sync: false
 
       # --- ความปลอดภัยของหน้าสาธารณะ ---
-      - key: TEST_ACCESS_CODE
-        value: bkodetest
       # ปิดไม่ให้ผู้ใช้ส่ง prompt ของตัวเองขึ้นมา รับเฉพาะบทบาทที่กำหนดไว้
       - key: ALLOW_CUSTOM_PROMPT
         value: "false"

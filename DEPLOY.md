@@ -55,6 +55,7 @@ git push -u origin main
    |---|---|
    | `GOOGLE_API_KEY` | คีย์จาก [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
    | `MONGODB_URI` | connection string จากขั้นที่ 1 |
+   | `TEST_ACCESS_CODE` | รหัสผ่านเข้าหน้าทดสอบ ตั้งใหม่ให้เดายาก อย่าใช้ค่า default |
 
 4. กด **Apply** แล้วรอ build (ครั้งแรกราว 3–5 นาที เพราะต้องลง numpy/scipy)
 
@@ -65,7 +66,6 @@ git push -u origin main
 | `ALLOW_CUSTOM_PROMPT` | `false` | ปิดไม่ให้ใครส่ง prompt ของตัวเองมาสวมรอยใช้ API key |
 | `TRUST_PROXY` | `true` | Render มี proxy คั่น ถ้าไม่เปิด ทุกคนจะนับเป็น IP เดียวกัน การจำกัดต่อ IP จะพัง |
 | `PUBLIC_LANDING` | `/test` | เปิดเว็บแล้วเข้าหน้าทดสอบทันที ไม่ต้องพิมพ์ path |
-| `TEST_ACCESS_CODE` | `bkodetest` | รหัสผ่านเข้าหน้าทดสอบ |
 | `MAX_SESSION_SECONDS` | `300` | ตัดสายที่ 5 นาที (หน้าเว็บดึงตัวเลขนี้ไปแสดงเอง แก้ที่เดียวเปลี่ยนทั้งระบบ) |
 | `MAX_SESSIONS_PER_IP_PER_DAY` | `10` | จำกัดต่อคนต่อวัน |
 | `MAX_CONCURRENT_SESSIONS` | `3` | ตรงกับเพดาน free tier ของ Gemini Live |
