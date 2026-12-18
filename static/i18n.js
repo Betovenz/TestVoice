@@ -10,6 +10,9 @@
     '⚠️ ใส่หูฟังตอนทดสอบ ไม่งั้นเสียงบอทจากลำโพงจะย้อนเข้าไมค์แล้วบอทจะพูดแทรกตัวเอง': '⚠️ Use headphones while testing to prevent speaker feedback into the microphone.',
     '🔊 บอทกำลังพูด': '🔊 Bot is speaking',
     'กำลังโหลด…': 'Loading…',
+    'Voice Sandbox — ทดสอบบอทสำรวจ': 'Voice Sandbox — Survey Bot Tester',
+    '· ตัดสายอัตโนมัติที่': '· Auto hang-up at',
+    'บทสนทนา': 'Conversation',
   };
   const origT = new WeakMap();
   let lang = localStorage.getItem(STORAGE_KEY) === 'th' ? 'th' : 'en';
